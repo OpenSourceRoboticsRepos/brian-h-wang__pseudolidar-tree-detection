@@ -75,7 +75,8 @@ User-added clusters: 0
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2021/repos/brian-h-wang__pseudolidar-tree-detection
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/brian-h-wang__pseudolidar-tree-detection.git
+cd brian-h-wang__pseudolidar-tree-detection
 docker build --progress=plain -t osrr/brian-h-wang__pseudolidar-tree-detection:demo .
 docker run --rm --name osrr_pltree osrr/brian-h-wang__pseudolidar-tree-detection:demo
 ```
