@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/make_synthetic_forest.py, docker/evaluate_annotations.py, docker/run_tracker.py
 base_image: python:3.7-slim-bullseye
-gpu_required: no
-data: synthetic (ZED-layout forest: 24 trunks, 100 frames, ~60 MB generated in-container; authors' Google Drive folder is 404)
+gpu_required: "no"
+data: "synthetic (ZED-layout forest: 24 trunks, 100 frames, ~60 MB generated in-container; authors' Google Drive folder is 404)"
 demo: synthetic forest -> label_pointcloud_clusters.py (RANSAC+DBSCAN) -> create_3d_annotations.py (KITTI 3D boxes, scored vs GT) -> convert_zed_data.py -> public AB3DMOT Kalman tracker on noisy simulated detections, parsed with the repo's TrackerResults
 run_command: docker build --progress=plain -t osrr/brian-h-wang__pseudolidar-tree-detection:demo . && docker run --rm --name osrr_pltree osrr/brian-h-wang__pseudolidar-tree-detection:demo
 result: partial
-result_detail: synthetic forest: 24/24 trunks auto-clustered, 1896 boxes over 100 frames P=R=1.000 (centre err 0.005 m); AB3DMOT stand-in tracked 23/23 trees in range, error 0.102->0.084 m; RESULT: PASS. No real data (Drive 404), tracker submodule private, no PointRCNN tree weights
+result_detail: "synthetic forest: 24/24 trunks auto-clustered, 1896 boxes over 100 frames P=R=1.000 (centre err 0.005 m); AB3DMOT stand-in tracked 23/23 trees in range, error 0.102->0.084 m; RESULT: PASS. No real data (Drive 404), tracker submodule private, no PointRCNN tree weights"
 fixes: bullseye apt -> archive.debian.org; SKLEARN_ALLOW_DEPRECATED_SKLEARN_PACKAGE_INSTALL for open3d 0.11 'sklearn' dep + scikit-learn for open3d.ml import; pinned numpy 1.21/PyYAML 5.4 (np.float, yaml.load); synthetic map.obj needs faces (Open3D drops unreferenced vertices); 'q' piped to interactive labeller; private Agile-Track submodule replaced by public AB3DMOT d45e83c
 image_size: 1.47 GB
 build_minutes: 3
 work_minutes: 40
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
